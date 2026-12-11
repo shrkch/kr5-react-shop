@@ -1,6 +1,6 @@
-import { AppBar, Badge, Box, Button, Container, Toolbar, Typography } from '@mui/material';
-import ShoppingBagOutlined from '@mui/icons-material/ShoppingBagOutlined';
-import { Link, NavLink } from 'react-router-dom';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import { AppBar, Badge, Box, Button, Toolbar, Typography } from '@mui/material';
+import { NavLink, useMatch } from 'react-router-dom';
 
 const menu = [
   { to: '/', text: 'Главная' },
@@ -8,43 +8,38 @@ const menu = [
   { to: '/order', text: 'Заявка' },
 ];
 
-const navStyle = {
-  color: 'text.secondary',
-  px: { xs: 1, sm: 1.5 },
-  '&.active': { color: 'primary.dark', bgcolor: '#eaf0fc' },
-};
+function NavButton({ to, ...props }) {
+  const end = to === '/';
+  const match = useMatch({ path: to, end });
+  return (
+    <Button component={NavLink} to={to} end={end} color="inherit" variant={match ? 'contained' : 'text'} {...props} />
+  );
+}
 
 export default function Header({ cartCount }) {
   return (
-    <AppBar position="static" color="inherit" elevation={0} sx={{ borderBottom: 1, borderColor: 'divider' }}>
-      <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ gap: { xs: 0.5, sm: 3 }, py: 1.25, flexWrap: 'wrap' }}>
-          <Typography
-            component={Link}
-            to="/"
-            sx={{ color: 'text.primary', textDecoration: 'none', fontWeight: 820, letterSpacing: '-0.04em', fontSize: 24 }}
+    <AppBar position="static">
+      <Toolbar sx={{ gap: 2, flexWrap: 'wrap' }}>
+        <Box sx={{ flexGrow: 1 }}>
+          <Typography variant="h6" component="div">React Shop</Typography>
+          <Typography variant="body2" sx={{ opacity: 0.85 }}>Учебный интернет-магазин на React</Typography>
+        </Box>
+
+        <Box component="nav" aria-label="Основная навигация" sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
+          {menu.map(({ to, text }) => (
+            <NavButton key={to} to={to}>
+              {text}
+            </NavButton>
+          ))}
+          <NavButton
+            to="/cart"
+            aria-label={`Корзина, товаров: ${cartCount}`}
+            startIcon={<Badge badgeContent={cartCount} color="secondary"><ShoppingCartIcon /></Badge>}
           >
-            ShopProject
-          </Typography>
-          <Box
-            component="nav"
-            aria-label="Основная навигация"
-            sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, ml: { sm: 'auto' }, width: { xs: 1, sm: 'auto' } }}
-          >
-            {menu.map(({ to, text }) => (
-              <Button key={to} component={NavLink} to={to} end={to === '/'} sx={navStyle}>
-                {text}
-              </Button>
-            ))}
-            <Button component={NavLink} to="/cart" sx={{ ...navStyle, gap: 1 }} aria-label={`Корзина, товаров: ${cartCount}`}>
-              <Badge badgeContent={cartCount} color="primary" showZero>
-                <ShoppingBagOutlined fontSize="small" />
-              </Badge>
-              Корзина
-            </Button>
-          </Box>
-        </Toolbar>
-      </Container>
+            Корзина
+          </NavButton>
+        </Box>
+      </Toolbar>
     </AppBar>
   );
 }

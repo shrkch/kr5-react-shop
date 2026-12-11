@@ -1,21 +1,11 @@
-html {
-  min-width: 280px;
-}
-
-#root {
+.app {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
 }
 
-img {
-  display: block;
-  max-width: 100%;
-}
-
-:focus-visible {
-  outline: 2px solid #244c9c;
-  outline-offset: 3px;
+.app-main {
+  width: min(100% - 32px, 1100px);
+  margin: 0 auto;
+  padding: 24px 0;
 }
 
 .skip-link {

@@ -9,7 +9,7 @@ export default function FormField({ name, label, value, onChange, errorMessage, 
       value={value}
       onChange={onChange}
       error={Boolean(errorMessage)}
-      helperText={errorMessage}
+      helperText={errorMessage || ' '}
       fullWidth
       {...props}
     />

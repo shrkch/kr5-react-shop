@@ -1,8 +1,7 @@
-import { Alert, Box, Button, Card, IconButton, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Card, IconButton, Paper, Stack, Typography } from '@mui/material';
 import AddRounded from '@mui/icons-material/AddRounded';
 import RemoveRounded from '@mui/icons-material/RemoveRounded';
 import { Link } from 'react-router-dom';
-import PageTitle from '../components/PageTitle.jsx';
 import RequestStatus from '../components/RequestStatus.jsx';
 import { useProductsRequest } from '../hooks/useProductsRequest.js';
 import { formatPrice, getProductImage, getSalePrice } from '../utils/productUtils.js';
@@ -57,15 +56,16 @@ function CartItems({ quantities, onAdd, onDecrease }) {
 export default function CartPage({ quantities, onAdd, onDecrease }) {
   const hasItems = Object.keys(quantities).length > 0;
   return (
-    <Stack spacing={2.5} sx={{ maxWidth: 840 }}>
-      <PageTitle>Корзина</PageTitle>
+    <Paper component="section" elevation={2} sx={{ p: 4, display: 'grid', gap: 2 }}>
+      <Typography variant="h4" component="h1">Корзина</Typography>
       {hasItems ? (
         <CartItems quantities={quantities} onAdd={onAdd} onDecrease={onDecrease} />
       ) : (
-        <Alert severity="info" action={<Button component={Link} to="/catalog" color="inherit">Открыть каталог</Button>}>
-          Корзина пока пуста.
-        </Alert>
+        <>
+          <Alert severity="info">Корзина пока пуста.</Alert>
+          <Button component={Link} to="/catalog" variant="contained">Вернуться в каталог</Button>
+        </>
       )}
-    </Stack>
+    </Paper>
   );
 }

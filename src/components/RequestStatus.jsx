@@ -1,20 +1,25 @@
-import { Alert, Button, CircularProgress, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, Typography } from '@mui/material';
 
-export default function RequestStatus({ request, errorMessage = 'Не удалось загрузить каталог.' }) {
+export default function RequestStatus({
+  request,
+  loadingMessage = 'Загрузка товаров...',
+  errorMessage = 'Не удалось загрузить каталог.',
+}) {
   if (request.isLoading) {
     return (
-      <Stack direction="row" spacing={1.5} alignItems="center" role="status" sx={{ py: 3 }}>
-        <CircularProgress size={22} aria-hidden="true" />
-        <Typography>Загрузка…</Typography>
-      </Stack>
+      <Box role="status" sx={{ display: 'grid', placeItems: 'center', alignContent: 'center', minHeight: 240 }}>
+        <CircularProgress aria-hidden="true" />
+        <Typography sx={{ mt: 2 }}>{loadingMessage}</Typography>
+      </Box>
     );
   }
 
   if (request.error) {
     return (
-      <Alert severity="error" action={<Button color="inherit" onClick={request.retry}>Повторить</Button>}>
-        {errorMessage}
-      </Alert>
+      <Box sx={{ display: 'grid', gap: 2 }}>
+        <Alert severity="error">{errorMessage}</Alert>
+        <Button type="button" variant="contained" onClick={request.retry}>Попробовать снова</Button>
+      </Box>
     );
   }
 
