@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "title": "iPhone 18 Pro Max Glacier",
+    "category": "pro-max",
+    "price": 1000,
+    "discountPercent": 10,
+    "rating": 4.8,
+    "isAvailable": true,
+    "image": "images/product1-640.jpg",
+    "description": "Экран 6,9\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 256/512 ГБ."
+  },
+  {
+    "id": 2,
+    "title": "iPhone 18 Pro Max Silver",
+    "category": "pro-max",
+    "price": 1500,
+    "discountPercent": 0,
+    "rating": 4.7,
+    "isAvailable": true,
+    "image": "images/product2-640.jpg",
+    "description": "Экран 6,9\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 256/512 ГБ."
+  },
+  {
+    "id": 3,
+    "title": "iPhone 18 Pro Max Burgundy",
+    "category": "pro-max",
+    "price": 2000,
+    "discountPercent": 15,
+    "rating": 4.9,
+    "isAvailable": false,
+    "image": "images/product3-640.jpg",
+    "description": "Экран 6,9\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 256/512 ГБ."
+  },
+  {
+    "id": 4,
+    "title": "iPhone 18 Pro Glacier",
+    "category": "pro",
+    "price": 900,
+    "discountPercent": 5,
+    "rating": 4.6,
+    "isAvailable": true,
+    "image": "images/product1-640.jpg",
+    "description": "Экран 6,3\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 256/512 ГБ."
+  },
+  {
+    "id": 5,
+    "title": "iPhone 18 Pro Silver",
+    "category": "pro",
+    "price": 1200,
+    "discountPercent": 0,
+    "rating": 4.5,
+    "isAvailable": true,
+    "image": "images/product2-640.jpg",
+    "description": "Экран 6,3\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 256/512 ГБ."
+  },
+  {
+    "id": 6,
+    "title": "iPhone 18 Pro Burgundy",
+    "category": "pro",
+    "price": 1400,
+    "discountPercent": 10,
+    "rating": 4.7,
+    "isAvailable": false,
+    "image": "images/product3-640.jpg",
+    "description": "Экран 6,3\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 256/512 ГБ."
+  },
+  {
+    "id": 7,
+    "title": "iPhone 18 Glacier",
+    "category": "base",
+    "price": 700,
+    "discountPercent": 0,
+    "rating": 4.4,
+    "isAvailable": true,
+    "image": "images/product1-640.jpg",
+    "description": "Экран 6,3\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 128/256 ГБ."
+  },
+  {
+    "id": 8,
+    "title": "iPhone 18 Silver",
+    "category": "base",
+    "price": 800,
+    "discountPercent": 5,
+    "rating": 4.3,
+    "isAvailable": true,
+    "image": "images/product2-640.jpg",
+    "description": "Экран 6,3\" OLED, 120 Гц, процессор Apple A19, фронтальная камера 18 Мп, память 128/256 ГБ."
+  }
+]
