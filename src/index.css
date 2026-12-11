@@ -1,0 +1,35 @@
+html {
+  min-width: 280px;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid #244c9c;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1400;
+  transform: translateY(-200%);
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  color: #17243e;
+  background: #fff;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
