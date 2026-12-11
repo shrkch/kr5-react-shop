@@ -35,10 +35,10 @@ export default function ProductCard({ product, onAdd }) {
       {product.image && (
         <CardMedia
           component="img"
-          height="180"
           image={getProductImage(product.image)}
           alt={product.title}
           loading="lazy"
+          sx={{ height: 180, objectFit: 'contain', objectPosition: 'center' }}
         />
       )}
 

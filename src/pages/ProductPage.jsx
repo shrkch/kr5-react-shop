@@ -24,7 +24,7 @@ export default function ProductPage() {
               component="img"
               image={getProductImage(product.image)}
               alt={product.title}
-              sx={{ height: { xs: 240, md: '100%' }, objectFit: 'cover' }}
+              sx={{ height: { xs: 240, md: 360 }, objectFit: 'contain', objectPosition: 'center' }}
             />
           )}
           <CardContent>
